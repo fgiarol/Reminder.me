@@ -1,0 +1,18 @@
+﻿services:
+  reminderme.api:
+    image: reminderme.api
+    build:
+      context: .
+      dockerfile: src/ReminderMe.Api/Dockerfile
+
+  postgres:
+    image: postgres
+    ports:
+       - "5432:5432"
+    environment:
+       POSTGRES_PASSWORD: postgres
+    volumes:
+       - postgres_data:/var/lib/postgresql/data
+
+volumes:
+     postgres_data:
